@@ -1,13 +1,25 @@
 /* PDF Page Viewer Styles */
 
 .pdf-page-viewer {
+    display: none;
     width: 100%;
     max-width: 900px;
-    margin: 2rem auto;
+    margin: 1rem auto;
     background: #f5f5f5;
     border-radius: 8px;
-    padding: 1rem;
+    padding: 0.75rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 767px) {
+    .pdf-iframe-wrap {
+        display: none !important;
+    }
+
+    .pdf-page-viewer {
+        display: block;
+    }
 }
 
 .pdf-canvas-container {
@@ -16,12 +28,14 @@
     border-radius: 4px;
     overflow: hidden;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 400px;
+    min-height: 180px;
 }
 
 #pdf-canvas {
+    width: 100%;
     max-width: 100%;
     height: auto;
     display: block;

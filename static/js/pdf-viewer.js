@@ -12,7 +12,7 @@ class PDFPageViewer {
         this.pdfDoc = null;
         this.currentPage = 1;
         this.totalPages = 0;
-        this.scale = 1.5;
+        this.scale = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1.5));
 
         this.init();
     }
@@ -73,6 +73,11 @@ class PDFPageViewer {
             };
 
             await page.render(renderContext).promise;
+
+            const loadingEl = this.canvas.parentElement.querySelector('.pdf-loading');
+            if (loadingEl) {
+                loadingEl.remove();
+            }
 
             // Update controls
             this.updateControls();
@@ -181,11 +186,37 @@ class PDFPageViewer {
     }
 }
 
-// Initialize PDF viewer when DOM is ready
+function loadPdfJsAndInit(pdfUrl) {
+    if (window.pdfjsLib) {
+        new PDFPageViewer(pdfUrl, 'pdf-canvas');
+        return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    script.onload = () => new PDFPageViewer(pdfUrl, 'pdf-canvas');
+    script.onerror = () => {
+        const container = document.querySelector('.pdf-canvas-container');
+        if (container) {
+            container.innerHTML = '<div class="pdf-error" style="padding: 1.5rem; text-align: center; color: #d32f2f;">PDFビューアの読み込みに失敗しました。下のボタンからPDFをダウンロードしてください。</div>';
+        }
+    };
+    document.head.appendChild(script);
+}
+
+// Initialize PDF viewer on mobile (when .pdf-page-viewer is visible)
 document.addEventListener('DOMContentLoaded', () => {
     const pdfViewerElement = document.querySelector('[data-pdf-url]');
-    if (pdfViewerElement) {
-        const pdfUrl = pdfViewerElement.getAttribute('data-pdf-url');
-        new PDFPageViewer(pdfUrl, 'pdf-canvas');
-    }
+    if (!pdfViewerElement) return;
+
+    let initialized = false;
+    const maybeInit = () => {
+        if (initialized) return;
+        if (window.getComputedStyle(pdfViewerElement).display !== 'none') {
+            initialized = true;
+            loadPdfJsAndInit(pdfViewerElement.getAttribute('data-pdf-url'));
+        }
+    };
+
+    maybeInit();
+    window.addEventListener('resize', maybeInit);
 });
