@@ -86,13 +86,13 @@
 
     const header = document.createElement('li');
     header.className = 'book-search-heading';
-    header.textContent = hits.length > 0 ? `検索結果（${hits.length}件）` : '検索結果';
+    header.textContent = hits.length > 0 ? `検索結果 / Search Results（${hits.length}件）` : '検索結果 / Search Results';
     results.appendChild(header);
 
     if (hits.length === 0) {
       const empty = document.createElement('li');
       empty.className = 'book-search-empty';
-      empty.textContent = '該当する項目が見つかりませんでした';
+      empty.textContent = '該当する項目が見つかりませんでした / No results found';
       results.appendChild(empty);
       return;
     }
