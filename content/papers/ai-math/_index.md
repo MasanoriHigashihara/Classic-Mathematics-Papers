@@ -10,6 +10,10 @@ AIと数学の関係に関するコンテンツを提供します。
 
 ---
 
+## [リーマン予想関連](riemann-hypothesis/)
+
+- 拡張リーマン予想の証明 / 数論テンソル幾何学 / remark.pdf / リーマンの原論文（1859年）
+
 ## [エルデシュ問題#728](slides/erdos-728/)
 
 <span style="margin-left: 10px;">
