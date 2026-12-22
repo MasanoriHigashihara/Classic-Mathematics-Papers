@@ -200,11 +200,12 @@ type: docs
     </span>
   </div>
   <div style="padding: 15px; border-left: 4px solid #3F51B5; background-color: #f9f9f9;">
-    <strong>🎧 高瀬数学塾 特別講座 第26回 オイラーの論文に現れた連続関数と不連続関数(その2)</strong>
+    <strong>📊 <a href="papers/takase-math-school/slides/s26-euler-continuous-discontinuous-2/">高瀬数学塾 特別講座 第26回 オイラーの論文に現れた連続関数と不連続関数(その2)　2026/08/21</a></strong>
     <span style="margin-left: 10px;">
-      <a href="#" title="スライド" style="text-decoration: none; font-size: 1.1em;">📊</a>
+      <a href="https://pub-b7de6127921a4952aac9bd48e1710bcb.r2.dev/slides/takase_math_school/takase_math20260821.pdf" title="スライド" style="text-decoration: none; font-size: 1.1em;">📊</a>
       <a href="https://youtu.be/uGeQYXatzQU" title="音声解説" style="text-decoration: none; font-size: 1.1em; margin-left: 8px;">🎧</a>
-    </span>
+    </span><br>
+    <span style="color: #666; font-size: 0.9em;">オイラーの論文に現れた連続関数と不連続関数(その2) - スライドと音声解説</span>
   </div>
   <div style="padding: 15px; border-left: 4px solid #9C27B0; background-color: #f9f9f9;">
     <strong>📊 <a href="papers/takase-math-school/slides/s25-euler-continuous-discontinuous/">高瀬数学塾 特別講座 第25回 オイラーの論文に現れた連続関数と不連続関数　2026/08/18</a></strong>
