@@ -36,6 +36,11 @@ name = "新着"
 weight = 1
 
 [[menu.before]]
+name = "リーマン予想関連 / Riemann Hypothesis"
+url = "/papers/ai-math/riemann-hypothesis/"
+weight = 2
+
+[[menu.before]]
 name = "高瀬数学塾 特別講座 第24回 ヒルベルトの遍歴とクロネッカーとの対話"
 url = "/papers/takase-math-school/slides/s24-hilbert-kronecker-dialogue/"
 parent = "新着"
