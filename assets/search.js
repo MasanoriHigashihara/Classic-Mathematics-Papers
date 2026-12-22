@@ -84,6 +84,19 @@
       }
     }
 
+    const header = document.createElement('li');
+    header.className = 'book-search-heading';
+    header.textContent = hits.length > 0 ? `検索結果（${hits.length}件）` : '検索結果';
+    results.appendChild(header);
+
+    if (hits.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'book-search-empty';
+      empty.textContent = '該当する項目が見つかりませんでした';
+      results.appendChild(empty);
+      return;
+    }
+
     hits.forEach(function (item) {
       const li = document.createElement('li');
       const a = document.createElement('a');
