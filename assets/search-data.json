@@ -1,0 +1,48 @@
+[
+{{- $pages := where .Site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $pages = where $pages "Params.bookSearchExclude" "!=" true -}}
+{{- $pages = where $pages "Content" "!=" "" -}}
+{{- $count := 0 -}}
+
+{{ range $index, $page := $pages }}
+{{- if gt $count 0 }},{{ end -}}
+{{- $count = add $count 1 -}}
+{
+    "id": {{ $count }},
+    "href": "{{ $page.RelPermalink }}",
+    "title": {{ (partial "docs/title" $page) | jsonify }},
+    "section": {{ (partial "docs/title" $page.Parent) | default $.Site.Title | jsonify }},
+    "content": {{ $page.Plain | jsonify }},
+    "external": false
+}
+{{- end -}}
+
+{{- $cardPages := slice .Site.Home -}}
+{{- with .Site.GetPage "/papers/ai-math/riemann-hypothesis" -}}{{- $cardPages = $cardPages | append . -}}{{- end -}}
+{{- $seen := dict -}}
+{{- range $cp := $cardPages -}}
+  {{- $cards := findRE `(?s)<div style="padding: 15px;[^>]*>.*?</div>` $cp.RawContent -}}
+  {{- range $card := $cards -}}
+    {{- $strongs := findRE `(?s)<strong>.*?</strong>` $card -}}
+    {{- $ytLinks := findRE `https://youtu\.be/[A-Za-z0-9_-]+` $card -}}
+    {{- if and (gt (len $strongs) 0) (gt (len $ytLinks) 0) -}}
+      {{- $strong := index $strongs 0 -}}
+      {{- $hasInternalLink := gt (len (findRE `<a href="` $strong)) 0 -}}
+      {{- $yt := index $ytLinks 0 -}}
+      {{- if and (not $hasInternalLink) (not (index $seen $yt)) -}}
+        {{- $seen = merge $seen (dict $yt true) -}}
+        {{- $title := $strong | plainify | replaceRE `\s+` " " | strings.TrimSpace -}}
+        {{- $count = add $count 1 -}}
+,{
+    "id": {{ $count }},
+    "href": {{ $yt | jsonify }},
+    "title": {{ $title | jsonify }},
+    "section": "YouTube 動画",
+    "content": {{ $title | jsonify }},
+    "external": true
+}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+]
