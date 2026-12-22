@@ -12,7 +12,7 @@
     box-sizing: border-box;
 }
 
-@media screen and (max-width: 767px) {
+@media (hover: none) and (pointer: coarse), screen and (max-width: 767px) {
     .pdf-iframe-wrap {
         display: none !important;
     }
@@ -31,14 +31,17 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 180px;
+    min-height: 160px;
 }
 
 #pdf-canvas {
-    width: 100%;
-    max-width: 100%;
+    width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 120px);
+    object-fit: contain;
     display: block;
+    margin: 0 auto;
 }
 
 .pdf-controls {
@@ -100,7 +103,38 @@
     }
 
     .pdf-canvas-container {
-        min-height: 300px;
+        min-height: 160px;
+    }
+}
+
+/* Compact layout for mobile landscape so slide + controls fit together */
+@media screen and (orientation: landscape) and (max-height: 550px) {
+    .pdf-page-viewer {
+        padding: 0.4rem;
+        margin: 0.4rem auto;
+    }
+
+    .pdf-canvas-container {
+        min-height: 120px;
+    }
+
+    #pdf-canvas {
+        max-height: calc(100dvh - 88px);
+    }
+
+    .pdf-controls {
+        margin-top: 0.4rem;
+        padding: 0.35rem 0.6rem;
+    }
+
+    .pdf-nav-btn {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.95rem;
+        min-width: 56px;
+    }
+
+    .pdf-page-info {
+        font-size: 0.9rem;
     }
 }
 
