@@ -12,7 +12,7 @@ class PDFPageViewer {
         this.pdfDoc = null;
         this.currentPage = 1;
         this.totalPages = 0;
-        this.scale = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1.5));
+        this.scale = Math.min(2.0, Math.max(1.25, window.devicePixelRatio || 1.5));
 
         this.init();
     }
@@ -32,8 +32,19 @@ class PDFPageViewer {
 
             console.log('Loading PDF from:', this.pdfUrl);
 
-            // Load PDF document
-            const loadingTask = pdfjsLib.getDocument(this.pdfUrl);
+            // Load PDF document (prefer range/stream fetching when CORS exposes range headers)
+            const loadingTask = pdfjsLib.getDocument({
+                url: this.pdfUrl,
+                disableAutoFetch: true,
+                disableStream: false
+            });
+            loadingTask.onProgress = (progress) => {
+                if (progress && progress.total > 0) {
+                    const pct = Math.min(100, Math.round((progress.loaded / progress.total) * 100));
+                    const el = this.canvas.parentElement.querySelector('.pdf-loading');
+                    if (el) el.textContent = `PDFを読み込んでいます (${pct}%)`;
+                }
+            };
             this.pdfDoc = await loadingTask.promise;
             this.totalPages = this.pdfDoc.numPages;
 
@@ -273,20 +284,28 @@ function loadPdfJsAndInit(pdfUrl) {
     document.head.appendChild(script);
 }
 
-// Initialize PDF viewer on mobile (when .pdf-page-viewer is visible)
-document.addEventListener('DOMContentLoaded', () => {
-    const pdfViewerElement = document.querySelector('[data-pdf-url]');
-    if (!pdfViewerElement) return;
+// Initialize PDF viewer on mobile/tablet without waiting for full DOMContentLoaded if already parsed
+(function initMobilePdfViewer() {
+    const start = () => {
+        const pdfViewerElement = document.querySelector('[data-pdf-url]');
+        if (!pdfViewerElement) return;
 
-    let initialized = false;
-    const maybeInit = () => {
-        if (initialized) return;
-        if (window.getComputedStyle(pdfViewerElement).display !== 'none') {
-            initialized = true;
-            loadPdfJsAndInit(pdfViewerElement.getAttribute('data-pdf-url'));
-        }
+        let initialized = false;
+        const maybeInit = () => {
+            if (initialized) return;
+            if (window.getComputedStyle(pdfViewerElement).display !== 'none') {
+                initialized = true;
+                loadPdfJsAndInit(pdfViewerElement.getAttribute('data-pdf-url'));
+            }
+        };
+
+        maybeInit();
+        window.addEventListener('resize', maybeInit);
     };
 
-    maybeInit();
-    window.addEventListener('resize', maybeInit);
-});
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
+})();
