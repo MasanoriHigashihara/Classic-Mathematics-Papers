@@ -30,14 +30,26 @@ unsafe = true
 noClasses = false
 
 [menu]
-# 新着セクション - weightは_index.mdの順序に合わせる（小さいほど上）
+# 注目セクション
 [[menu.before]]
-name = "新着"
+name = "注目 / Featured"
+weight = 1
+
+[[menu.before]]
+name = "高瀬数学塾 Takase-math-school"
+url = "/papers/takase-math-school/"
+parent = "注目 / Featured"
 weight = 1
 
 [[menu.before]]
 name = "リーマン予想関連 / Riemann Hypothesis"
 url = "/papers/ai-math/riemann-hypothesis/"
+parent = "注目 / Featured"
+weight = 2
+
+# 新着セクション - weightは_index.mdの順序に合わせる（小さいほど上）
+[[menu.before]]
+name = "新着"
 weight = 2
 
 [[menu.before]]
