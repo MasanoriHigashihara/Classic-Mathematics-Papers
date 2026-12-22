@@ -35,13 +35,18 @@
 }
 
 /* Sidebar section divider heading */
+.book-menu nav > ul > li > a[href=""] {
+    color: #0066cc;
+    font-weight: 700;
+}
+
 .menu-section-heading {
     margin: 1rem 0 0.4rem;
     padding-top: 0.75rem;
     border-top: 1px solid rgba(0, 0, 0, 0.08);
     font-size: 0.78rem;
     font-weight: 700;
-    color: #666;
+    color: #0066cc;
     letter-spacing: 0.04em;
     user-select: none;
 }
