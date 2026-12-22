@@ -41,61 +41,61 @@ url = "/papers/ai-math/riemann-hypothesis/"
 weight = 2
 
 [[menu.before]]
-name = "高瀬数学塾 特別講座 第24回 ヒルベルトの遍歴とクロネッカーとの対話"
-url = "/papers/takase-math-school/slides/s24-hilbert-kronecker-dialogue/"
+name = "リーマン「与えられた数より小さい素数の個数について」(5/5)"
+url = "https://youtu.be/dz695l_laM0"
 parent = "新着"
 weight = 1
 
 [[menu.before]]
-name = "高瀬数学塾 第132回 代数的可解性の根底にあるもの―ラグランジュからアーベルへ"
-url = "/papers/takase-math-school/slides/132-algebraic-solvability/"
+name = "リーマン「与えられた数より小さい素数の個数について」(4/5)"
+url = "https://youtu.be/W9v5JaV5Gq8"
 parent = "新着"
 weight = 2
 
 [[menu.before]]
-name = "高瀬数学塾 第131回 曲線の解析的源泉をめぐって―曲線と関数再考"
-url = "/papers/takase-math-school/slides/131-curves-analytic-source/"
+name = "高瀬数学塾 第149回 ルジャンドル記号の意味の変遷とオイラーの基準 ― オイラーの数論(9)"
+url = "https://youtu.be/76zuE9BfgNM"
 parent = "新着"
 weight = 3
 
 [[menu.before]]
-name = "高瀬数学塾 第130回 自然対数の底eの発見からオイラーの公式へ"
-url = "/papers/takase-math-school/slides/130-natural-log-euler-formula/"
+name = "リーマン「与えられた数より小さい素数の個数について」(3/5)"
+url = "https://youtu.be/rSVt1dSE8HE"
 parent = "新着"
 weight = 4
 
 [[menu.before]]
-name = "高瀬数学塾 第129回 アーベルの虚数乗法論再考―オイラーの影響をめぐって"
-url = "/papers/takase-math-school/slides/129-abel-imaginary-multiplication/"
+name = "高瀬数学塾 第148回 原始根の発見 ― オイラーの数論(7)"
+url = "https://youtu.be/8AjT9QL8cOA"
 parent = "新着"
 weight = 5
 
 [[menu.before]]
-name = "高瀬数学塾 第128回 ルジャンドルの楕円関数論"
-url = "/papers/takase-math-school/slides/128-legendre-elliptic-functions/"
+name = "高瀬数学塾 第147回 フェルマの小定理から直角三角形の基本定理へ ― オイラーの数論(6)"
+url = "https://youtu.be/jmjug3ZFsV0"
 parent = "新着"
 weight = 6
 
 [[menu.before]]
-name = "高瀬数学塾 第127回 超越関数の世界―発見と展望"
-url = "/papers/takase-math-school/slides/127-transcendental-functions/"
+name = "リーマン「与えられた数より小さい素数の個数について」(2/5)"
+url = "https://youtu.be/dokUaaGk1nQ"
 parent = "新着"
 weight = 7
 
 [[menu.before]]
-name = "高瀬数学塾 第126回 代数関数から代数曲線へ"
-url = "/papers/takase-math-school/slides/126-algebraic-functions/"
+name = "リーマン「与えられた数より小さい素数の個数について」(1/5)"
+url = "https://youtu.be/mdqyL1GnsbM"
 parent = "新着"
 weight = 8
 
 [[menu.before]]
-name = "博士論文 第II部 第5節 §3"
-url = "/papers/gentzen/doctoral-thesis/slides/part2-chapter5-3/"
+name = "高瀬数学塾 第146回 高次形式の約数の形状とフェルマの小定理―オイラーの数論(5)"
+url = "https://youtu.be/QjgMuaAaYpY"
 parent = "新着"
 weight = 9
 
 [[menu.before]]
-name = "博士論文 第II部 第5節 §2"
-url = "/papers/gentzen/doctoral-thesis/slides/part2-chapter5-2/"
+name = "高瀬数学塾 第145回 フェルマの小定理にはじまる―オイラーの数論(4)"
+url = "https://youtu.be/ze-WbTL6Fx8"
 parent = "新着"
 weight = 10
