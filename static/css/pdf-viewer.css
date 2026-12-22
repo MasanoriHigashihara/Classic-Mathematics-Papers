@@ -85,6 +85,78 @@
     font-weight: 500;
 }
 
+.pdf-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.pdf-fullscreen-btn {
+    padding: 0.35rem 0.6rem;
+    background: #eef2f6;
+    color: #333;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    transition: background 0.2s;
+}
+
+.pdf-fullscreen-btn:hover {
+    background: #e1e7ee;
+}
+
+/* Fullscreen / pseudo-fullscreen mode (works on iPhone Safari too) */
+.pdf-page-viewer.is-fullscreen,
+.pdf-page-viewer:fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0.5rem !important;
+    z-index: 9999 !important;
+    background: #111 !important;
+    border-radius: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+}
+
+.pdf-page-viewer.is-fullscreen .pdf-canvas-container,
+.pdf-page-viewer:fullscreen .pdf-canvas-container {
+    flex: 1;
+    min-height: 0;
+    background: #111;
+}
+
+.pdf-page-viewer.is-fullscreen #pdf-canvas,
+.pdf-page-viewer:fullscreen #pdf-canvas {
+    max-height: calc(100dvh - 76px) !important;
+    max-width: 100% !important;
+}
+
+.pdf-page-viewer.is-fullscreen .pdf-controls,
+.pdf-page-viewer:fullscreen .pdf-controls {
+    margin-top: 0.4rem;
+    background: #222;
+}
+
+.pdf-page-viewer.is-fullscreen .pdf-page-info,
+.pdf-page-viewer:fullscreen .pdf-page-info {
+    color: #ddd;
+}
+
+.pdf-page-viewer.is-fullscreen .pdf-fullscreen-btn,
+.pdf-page-viewer:fullscreen .pdf-fullscreen-btn {
+    background: #333;
+    color: #fff;
+    border-color: #555;
+}
+
 /* Mobile optimizations */
 @media screen and (max-width: 600px) {
     .pdf-page-viewer {

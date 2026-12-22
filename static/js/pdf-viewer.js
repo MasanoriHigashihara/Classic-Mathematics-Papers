@@ -99,11 +99,81 @@ class PDFPageViewer {
             nextBtn.addEventListener('click', () => this.nextPage());
         }
 
+        const fsBtn = document.getElementById('pdf-fullscreen');
+        if (fsBtn) {
+            fsBtn.addEventListener('click', () => this.toggleFullscreen(fsBtn));
+            document.addEventListener('fullscreenchange', () => this.syncFullscreenState(fsBtn));
+            document.addEventListener('webkitfullscreenchange', () => this.syncFullscreenState(fsBtn));
+        }
+
         // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') this.previousPage();
             if (e.key === 'ArrowRight') this.nextPage();
+            if (e.key === 'Escape' && this.isPseudoFullscreen()) {
+                this.setPseudoFullscreen(false, fsBtn);
+            }
         });
+    }
+
+    getViewerElement() {
+        return this.canvas.closest('.pdf-page-viewer');
+    }
+
+    isPseudoFullscreen() {
+        const viewer = this.getViewerElement();
+        return viewer ? viewer.classList.contains('is-fullscreen') : false;
+    }
+
+    setPseudoFullscreen(active, fsBtn) {
+        const viewer = this.getViewerElement();
+        if (!viewer) return;
+        viewer.classList.toggle('is-fullscreen', active);
+        document.body.style.overflow = active ? 'hidden' : '';
+        if (fsBtn) {
+            fsBtn.textContent = active ? '✕' : '⛶';
+            fsBtn.title = active ? '全画面を終了' : '全画面表示';
+            fsBtn.setAttribute('aria-label', fsBtn.title);
+        }
+    }
+
+    syncFullscreenState(fsBtn) {
+        const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (fsBtn) {
+            fsBtn.textContent = active ? '✕' : '⛶';
+            fsBtn.title = active ? '全画面を終了' : '全画面表示';
+            fsBtn.setAttribute('aria-label', fsBtn.title);
+        }
+    }
+
+    async toggleFullscreen(fsBtn) {
+        const viewer = this.getViewerElement();
+        if (!viewer) return;
+
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            return;
+        }
+
+        if (this.isPseudoFullscreen()) {
+            this.setPseudoFullscreen(false, fsBtn);
+            return;
+        }
+
+        try {
+            if (viewer.requestFullscreen) {
+                await viewer.requestFullscreen();
+                return;
+            }
+            if (viewer.webkitRequestFullscreen) {
+                viewer.webkitRequestFullscreen();
+                return;
+            }
+        } catch (_) {
+            // Fall back to CSS fullscreen on iPhone Safari
+        }
+        this.setPseudoFullscreen(true, fsBtn);
     }
 
     setupSwipeGestures() {
